@@ -1,0 +1,17 @@
+# Read-Only Filesystem
+
+I've been down the path of trying to create a clever switching process to cleanly shut down the Pi and to be honest, it's a huge pain. The ultimate goal would be to have the system run off of a managed battery and shut down when the last client disconnects. This requires a battery, battery control hardware, charging hardware, etc. In reality, 99% of these will be powered either off of a USB battery pack or from a 12v converter connected to ship's power. There's no good way to interfaces with the USB battery pack or with the 12v converter, so we're better off just assuming that in production use, most of these will be disconnected (from the battery pack) or turned off (at the plane's master switch).
+
+The more logical path - at least in the short term - is to harden the filesystem by converting it over to read-only. This poses a few potential issues:
+
+1. Where do you store weather data for offline use?
+1. Where do you store log files for debugging?
+1. Where do you store configuration items (/etc/stratux.conf)?
+
+Some of these items can be handled using a ramdisk / in-memory FS. We need to do some memory profiling to see how much free space is available when the system is running. It might work out that we can dedicate 100mb to for logs, which will probably solve just about every normal case.
+
+The other option is to add a USB drive as a R/W filesystem. Perhaps the best way to use this is to only mount it when necessary, write to it, and quickly unmount it. That reduces the chance of it being corrupted by a shutdown.
+
+# Modular Data Sources
+
+While it is quite convenient to have the data sources incorporated into a single executable, it is a bit dangerous. It would be better to separate concerns into their own applications, all of which feed to / through the main gen_gdl90 application to the client(s).
