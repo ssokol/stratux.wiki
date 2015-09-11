@@ -17,3 +17,34 @@ The other option is to add a USB drive as a R/W filesystem. Perhaps the best way
 While it is quite convenient to have the data sources incorporated into a single executable, it is a bit dangerous. It would be better to separate concerns into their own applications, all of which feed to / through the main gen_gdl90 application to the client(s). This avoids the scenario where a fault in one module / component brings down the entire application. Here's a quick / dirty diagram:
 
 ![NG Architecture](https://www.stevensokol.com/stratux/stratus_ng_architecture.png)
+
+
+# Admin Options
+
+## ADS-B
+
+* Enable / disable 978 MHz UAT
+* Enable / disable 1090 MHz ES
+* Enable / disable traffic
+
+## GPS
+
+Perhaps not strictly necessary, but it would be nice if the system allowed you to assign a primary and a backup GPS device. For each device we need to be able to select:
+
+* Enable / disable
+* Serial port
+* Baud rate
+* GPS protocol (NMEA or uBlox)
+
+## AHRS
+
+* Enable / disable
+* Calibrate magnetometer
+* Tare (set as level)
+* Manually adjust roll, pitch, yaw offsets
+
+## Altitude / Baro
+
+## Logging
+
+## Debugging
