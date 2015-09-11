@@ -19,7 +19,19 @@ While it is quite convenient to have the data sources incorporated into a single
 ![NG Architecture](https://www.stevensokol.com/stratux/stratus_ng_architecture.png)
 
 
-# Admin Options
+# Admin Interface
+
+## Network
+
+I'm not sure how practical it is, but I really would like to see a way for the device to operate as either an access point or as a client to an existing wireless or wired network.
+
+* Edit the SSID
+* Place the wifi interface in client mode
+* Configure the eth0 Ethernet interface (DHCP / static)
+* Enable / disable DHCP server
+* Change the DHCP range
+* Display a detailed list of connected clients
+* Ping a client device
 
 ## ADS-B
 
@@ -48,3 +60,7 @@ Perhaps not strictly necessary, but it would be nice if the system allowed you t
 ## Logging
 
 ## Debugging
+
+It would be great if there was a way for a debug console to subscribe live to message flow on either side of the gen_gdl90 application, allowing developers to view incoming raw messages from the radios, GPSs, AHRSs, etc. and to also see the GDL-90 messages being generated on the "far" side.
+
+It would also be useful to be able to record messages (again, on either side), edit them, and play them back - either replacing the message flow from the sensor decoder module or replacing the real-time GDL-90 message flow with the capture.
