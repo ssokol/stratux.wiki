@@ -14,4 +14,6 @@ The other option is to add a USB drive as a R/W filesystem. Perhaps the best way
 
 # Modular Data Sources
 
-While it is quite convenient to have the data sources incorporated into a single executable, it is a bit dangerous. It would be better to separate concerns into their own applications, all of which feed to / through the main gen_gdl90 application to the client(s).
+While it is quite convenient to have the data sources incorporated into a single executable, it is a bit dangerous. It would be better to separate concerns into their own applications, all of which feed to / through the main gen_gdl90 application to the client(s). This avoids the scenario where a fault in one module / component brings down the entire application. Here's a quick / dirty diagram:
+
+![NG Architecture](https://www.stevensokol.com/stratux/stratus_ng_architecture.png)
