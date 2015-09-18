@@ -61,7 +61,7 @@ This will create a directory called 'stratux' in your home folder. You're now re
 
 ### Building Stratux
 
-Before you can build the main Stratux project, you may want/need to compile the dump978 sub-project. This creates a library that manages the radio and translates 879 MHz signals into UAT messages. The current image comes with an existing copy of this library, but you may need to update it as changes are made to the code base. To do this:
+Before you can build the main Stratux project, you may want/need to compile the dump978 sub-project. This creates a library that manages the radio and translates 978 MHz signals into UAT messages. The current image comes with an existing copy of this library, but you may need to update it as changes are made to the code base. To do this:
 
     cd ~/stratux/dump978
     make lib
