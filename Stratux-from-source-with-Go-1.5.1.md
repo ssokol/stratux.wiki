@@ -151,4 +151,4 @@ Building the latest version:
     
     pi@raspberrypi ~/stratux $
 
-With a restart, the Stratux fired up with the latest build. Instructions for enabling logging are [here](https://www.reddit.com/r/stratux/comments/3kkvtr/how_to_build_v03b1_from_source/cuyhuia)
+With a restart, the Stratux fired up with the latest build. Instructions for enabling logging are [here](https://www.reddit.com/r/stratux/comments/3kkvtr/how_to_build_v03b1_from_source/cuyhuia).
