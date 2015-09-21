@@ -148,13 +148,18 @@ To begin the copy process, type the following in Terminal:
 
 BE SURE TO REPLACE “[Stratux Image]” with the name of the Stratux image file you have (see above) AND REPLACE “[raw disk device]” WITH THE CORRECT DISK NUMBER. NOTE THE “r” IN FRONT OF “disk”.
 
-You will be prompted to enter your password. Do so. When you do, you’ll see the Terminal app appear to do nothing. This is normal - the data is being copied to your MicroSD card. It takes a while - up to 15 minutes. When it is done the Terminal will display some information about the amount of data copied and return you to the $ prompt.
+You will be prompted to enter your password. Do so. When you do, you’ll see the Terminal app appear to do nothing. This is normal - the data is being copied to your MicroSD card. It takes a while - up to 15 minutes. When it is done the Terminal will display some information about the amount of data copied and return you to the $ prompt. Should look a lot like:
+
+    3125+0 records in
+    3125+0 records out
+    3276800000 bytes transferred in 380.866025 secs (8603550 bytes/sec)
+    Stevens-MacBook-Pro-2:Downloads ssokol$
 
 The last step is to eject the newly loaded MicroSD card. To do so, type:
 
     sudo diskutil eject /dev/rdisk2
 
-You’ll need to enter your password again. After you’ve done this, you can pull the SD adapter out of the SD slot. Your MicroSD card is loaded and ready to run.
+You may need to enter your password again. After you’ve done this, you can pull the SD adapter out of the SD slot. Your MicroSD card is loaded and ready to run.
 
 ## Assembling Stratux
 
