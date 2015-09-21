@@ -33,3 +33,11 @@ The /etc/init.d/stratux script creates two named screen sessions. The first runs
 # Related Services
 
 The underlying operating system provides a number of important services. First, it runs the wifi module in access point mode using hostapd. By default it creates a wifi access point called “stratux”. This can be changed by altering the configuration in /etc/hostapd/hostapd.conf.
+
+# Clients, Sockets and Data
+
+Stratux converts data from various sources into GDL-90 format - the format used by virtually all ADS-B display units - and delivers that data to "client" applications - things like ForeFlight, Avare, Naviator, etc. It does this by emulating a FreeFlight ADS-B receiver, one of the most popular on the market. It sends out GDL-90 data on port 4000, AHRS data on port 43211, and various other data (baro altitude?) on 49002. (49002 is the port used by the popular X-Plane flight simulator.)
+
+Stratux currently sends a copy of each data stream to each client device connected to the access point and allocated a DHCP address. It regularly looks for new DHCP addresses and adds them to the list of recipients. If you want to debug from a computer, just connect to the AP and you will immediately see UDP traffic on the associated ports.
+
+The Stratux web admin system runs, as you might imagine, on port 80.
