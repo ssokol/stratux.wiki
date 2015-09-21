@@ -28,7 +28,7 @@ The /etc/init.d/stratux script creates two named screen sessions. The first runs
 
 # Data Flow
 
-![Data flow in the current Stratux application.](https://www.stevensokol.com/stratux/stratux.png?v=2)
+![Data flow in the current Stratux application.](https://www.stevensokol.com/stratux/stratux.png)
 
 # Related Services
 
