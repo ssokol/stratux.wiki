@@ -12,6 +12,12 @@
 <a name="overview"></a>
 ## Overview
 
+### The Short Version
+
+Stratux is a free software package that allows users to build an ADS-B weather and traffic receiver using cheap, off the shelf hardware. It works with ForeFlight, Avare, Naviator, iFlyGPS, and other EFB and EFIS applications. You can build a Stratux system for about $120 USD.
+
+### The Full Version
+
 Stratux is an open source project to create a low cost, portable, non-certified avionics system that provides single-band (UAT) or dual-band (UAT + 1090ES) ADS-B reception. It also includes optional support for WaaS GPS, and attitude (AHRS). Stratux converts the raw data from the ADS-B receiver(s), GPS and AHRS into industry standard GDL-90 messages and delivers the resulting data over wifi for display on mobile applications and experimental cockpit avionics. Stratux is based on the popular Raspberry Pi hardware platform, the Linux operating system, and a low-cost software defined radio (SDR) device.
 
 <a name="skills"></a>
