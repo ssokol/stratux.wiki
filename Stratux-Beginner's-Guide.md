@@ -1,11 +1,20 @@
 # Stratux Zero-To-Functional Tutorial Outline
 
+## Table of Contents
+[Overview](#overview)
+[Necessary Skills](#skills)
+[Acquiring The Parts](#parts)
+<a name="overview"></a>
 ## Overview
 
-Stratux is an open source project to create a low cost, portable, non-certified avionics system that provides single-band (UAT) or dual-band (UAT + 1090ES) ADS-B reception. It also includes optional support for WaaS GPS, and attitude (AHRS). Stratux converts the raw source data from the ADS-B receiver(s), GPS and AHRS into industry standard GDL-90 messages and delivers the resulting data over wifi for display on mobile applications and experimental cockpit avionics. Stratux is based on the popular Raspberry Pi hardware platform, the Linux operating system, and a popular low-cost software-defined radio (SDR) device.
+Stratux is an open source project to create a low cost, portable, non-certified avionics system that provides single-band (UAT) or dual-band (UAT + 1090ES) ADS-B reception. It also includes optional support for WaaS GPS, and attitude (AHRS). Stratux converts the raw data from the ADS-B receiver(s), GPS and AHRS into industry standard GDL-90 messages and delivers the resulting data over wifi for display on mobile applications and experimental cockpit avionics. Stratux is based on the popular Raspberry Pi hardware platform, the Linux operating system, and a low-cost software defined radio (SDR) device.
 
-This tutorial aims to walk a user of reasonable skill through the process of assembling a Stratux system. It 
+<a name="skills"></a>
+## Necessary Skills
 
+If you're reasonably computer literate you should have no problem assembling a basic single or dual-band ADS-B receiver. Assembling a Stratux with GSP and/or AHRS is more complicated and requires soldering. If in doubt, find some computer-savvy kid at the airport and ask them to help out.
+
+<a name="parts"></a>
 ## Acquiring The Parts
 
 While it is possible to assemble a Stratux system using other components, this tutorial includes the parts list for the standard system. This helps to insure compatibility and simplifies the process of supporting users.
