@@ -7,6 +7,8 @@
 [Loading The Software](#loading)<br />
 [- Loading With A Windows PC](#loading-windows)<br />
 [- Loading With A Mac](#loading-mac)<br />
+[Assembling a Stratux System](#assembly)<br />
+[Testing the Stratux](#testing)<br />
 
 <a name="overview"></a>
 ## Overview
@@ -19,10 +21,18 @@ Stratux is a free software package that allows users to build an ADS-B weather a
 
 Stratux is an open source project to create a low cost, portable, non-certified avionics system that provides single-band (UAT) or dual-band (UAT + 1090ES) ADS-B reception. It also includes optional support for WaaS GPS, and an inertial platform attitude (AHRS). Stratux converts the raw data from the ADS-B receiver(s), GPS and AHRS into industry standard GDL-90 messages and delivers the resulting data over wifi for display on mobile applications and experimental cockpit avionics. As an example, a Stratux system will provide air traffic, weather (including graphic NexRad, Metars, TAFs and winds aloft), and airspace notices (TFRs and SUAs) just like the Apparel Stratus radio. Stratux is based on the popular Raspberry Pi hardware platform, the Linux operating system, and a low-cost software defined radio (SDR) device.
 
+So far, Stratux has been tested on the following platforms:<br />
+  -  ForeFlight 7.2 or higher - weather, traffic, AHRS<br />
+  -  Naviator - weather, traffic, AHRS<br />
+  -  WingX - weather & traffic<br />
+  -  Avare<br />
+  -  iFly 740 - weather & traffic<br />
+
+
 <a name="skills"></a>
 ## Necessary Skills
 
-If you're reasonably computer literate you should have no problem assembling a basic single or dual-band ADS-B receiver. Assembling a Stratux with GSP and/or AHRS is more complicated and requires soldering. If in doubt, find some computer-savvy kid at the airport and ask them to help out.
+If you're reasonably computer literate you should have no problem assembling a basic single or dual-band ADS-B receiver. Assembling a Stratux with GPS and/or AHRS is more involved and requires soldering. If in doubt, find some computer-savvy kid at the airport and ask them to help out.
 
 <a name="configurations"></a>
 ## Stratux Configurations
@@ -51,7 +61,7 @@ If your primary goal is weather, TFRs, and rebroadcast traffic, you can probably
 
 (Total price: $109.90 - shipping may be extra depending on the options you select and whether or not you subscribe to Amazon Prime.)
 
-The starter kit contains the Raspberry Pi computer, a USB Wifi adapter, a case, heatsinks for the chips, an HDMI cable, and a power supply. If you choose to source the parts of the Starter Kit separately, be sure to get a “Raspberry Pi 2 B”, and not an older model. Stratux will not work on any of the older models of Pi.
+The starter kit contains the Raspberry Pi computer, a USB Wifi adapter, a small case for the computer, heatsinks for the chips, an HDMI cable, and a power supply. If you choose to source the parts of the Starter Kit separately, be sure to get a “Raspberry Pi 2 B”, and not an older model. Stratux will not work on any of the older models of Pi.
 
 The Stratux software expects the exact chipset found in the Edimax EW-7811Un. If you chose another Wifi adapter make sure that it uses the Realtek 8188CUS chipset. If you buy the Starter Kit, you don’t have to worry about this.
 
@@ -67,16 +77,17 @@ To connect both SDR tuners at the same time you will need USB extension cables a
 
 ### GPS and AHRS
 
-If you want your Stratux to provide GPS location and backup attitude data, you can add on a module that includes all of the necessary sensors in one package. The module is called the RY835AI and is made by a Taiwanese company called Reyax (http://www.reyax.com/Module/GPS/RY835AI/RY835AI.pdf). At this time the only source for this module is on eBay. If that link is invalid, simply search eBay for “RY835AI”.
+If you want your Stratux to provide GPS location and backup attitude data, you can add on a module that includes all of the necessary sensors in one package. The module is called the RY835AI and is made by a Taiwanese company called Reyax <http://www.reyax.com/Module/GPS/RY835AI/RY835AI.pdf>. Currently, the only source for this module is on eBay. If that link is invalid, simply search eBay for “RY835AI”.
 
 As of this time, the module costs $40 plus $6 shipping from Taiwan. Shipping typically takes 10 - 14 days.
 
-Be aware that connecting the RY835AI involves configuration using a Windows application, soldering, connecting to the GPIO pins on the Raspberry Pi. It is not difficult or complicated if you have some electronics experience, but it is not recommended for beginners who have never handled a soldering iron.
+Be aware that connecting the RY835AI involves configuration of the module using a Windows application, and soldering 22 ga wires from the module to the GPIO pins on the Raspberry Pi. It is not difficult or complicated if you have some electronics experience, but it is not recommended for beginners who have never handled a small soldering iron.
 
 Note that you can add the GPS / AHRS module to either a single-band or dual-band Stratux system. Dual band is not a requirement for GPS / AHRS.
+
 Cases
 
-There are a number of custom enclosures (cases) for the Stratux system that make for a more compact installation. At this point none of them are available “off the shelf”. If you want one, you will need to either print it yourself using a 3D printer, or use one of several 3D printing services to fabricate it for you. Other users have repurposed enclosures from old electronics.
+There are a number of custom enclosures (cases) for the Stratux system (computer board, GPS/AHRS module, SDR modules, antennae and connecting cables) that make for a more compact installation. At this point none of them are available “off the shelf”. If you want one, you will need to either print it yourself using a 3D printer, or use one of several 3D printing services to fabricate it for you. Other users have repurposed enclosures from old electronics.
 
 <a name="download"></a>
 ## Downloading The Stratux Software
@@ -93,7 +104,7 @@ Once the file is downloaded, you will need to decompress it. THE UNCOMPRESSED IM
 After the decompression completes you should see a file with the same filename as the compressed copy you downloaded, but without the .zip extension at the end. This is the system image that you will load onto the SD card in the next step.
 
 <a name="loading"></a>
-## Loading The MicroSD Card
+## Loading The MicroSD Card for the Raspberry Pi
 
 The MicroSD card is like a tiny hard drive that contains the operating system and the Stratux software. As you saw, the system image is 3.3 GB, so you will need a MicroSD card with at least that much space. (The card included with the Starter Kit is 8 GB - plenty of space for Stratux.)
 
@@ -102,7 +113,7 @@ The next step is to copy the system image onto the MicroSD card. The process you
 <a name="loading-windows"></a>
 ### Loading The MicroSD Card From A Windows Computer
 
-Start Here: https://www.raspberrypi.org/documentation/installation/installing-images/windows.md
+Start Here: <https://www.raspberrypi.org/documentation/installation/installing-images/windows.md>
 
 <a name="loading-mac"></a>
 ### Loading The MicroSD Card From A Mac
@@ -194,7 +205,19 @@ The last step is to eject the newly loaded MicroSD card. To do so, type:
 
 You may need to enter your password again. After you’ve done this, you can pull the SD adapter out of the SD slot. Your MicroSD card is loaded and ready to run.
 
+<a name="assembly"></a>
 ## Assembling Stratux
+
+At this point we will assume you have no system case and are just assembling the system to test it on a bench top.<br />
+1) Insert the MicroSD card into the raspberry pi slot for it. It is on the bottom of the circuit board on the far side from the USB connectors. The card is inserted with the gold connector stripes facing up to the computer board.
+
+2) plug in a USB SDR module.
+
+3) plug in the USB wifi module
+
+<a name="testing"></a>
+## Testing Stratux
+
 
 ## Adding GPS and AHRS
 
