@@ -85,7 +85,7 @@ Be aware that connecting the RY835AI involves configuration of the module using 
 
 Note that you can add the GPS / AHRS module to either a single-band or dual-band Stratux system. Dual band is not a requirement for GPS / AHRS.
 
-Cases
+###Cases
 
 There are a number of custom enclosures (cases) for the Stratux system (computer board, GPS/AHRS module, SDR modules, antennae and connecting cables) that make for a more compact installation. At this point none of them are available “off the shelf”. If you want one, you will need to either print it yourself using a 3D printer, or use one of several 3D printing services to fabricate it for you. Other users have repurposed enclosures from old electronics.
 
@@ -208,12 +208,14 @@ You may need to enter your password again. After you’ve done this, you can pul
 <a name="assembly"></a>
 ## Assembling Stratux
 
-At this point we will assume you have no system case and are just assembling the system to test it on a bench top.<br />
+At this point we will assume you have the computer in the case that came with the Starter Kit, but no system case and are just assembling the Stratux to test it on a bench top.<br />
 1) Insert the MicroSD card into the raspberry pi slot for it. It is on the bottom of the circuit board on the far side from the USB connectors. The card is inserted with the gold connector stripes facing up to the computer board.
 
-2) plug in a USB SDR module.
+2) plug in the USB wifi module
 
-3) plug in the USB wifi module
+3) plug in one or both USB SDR modules. To get all the USB modules to fit on the computer ports, it may be necessary to remove the plastic cases (extremely carefully!!). Alternatively, you may use an unpowered USB hub accessory to plug the modules into, and the accessory then plugs into the computer.
+
+4) plug the power cord (USB to microUSB) into the wall power adapter and the computer board.  The two small LEDs on the circuit board will twinkle for a few moments then go out. If there are LEDs on the SDR modules, they will stay on.
 
 <a name="testing"></a>
 ## Testing Stratux
