@@ -4,6 +4,10 @@
 [Overview](#overview)<br />
 [Necessary Skills](#skills)<br />
 [Acquiring The Parts](#parts)<br />
+[Downloading The Software](#download)<br />
+[Loading The Software](#loading)<br />
+[- Loading With A Windows PC](#loading-windows)<br />
+[- Loading With A Mac](#loading-mac)<br />
 
 <a name="overview"></a>
 ## Overview
@@ -58,10 +62,10 @@ Cases
 
 There are a number of custom enclosures (cases) for the Stratux system that make for a more compact installation. At this point none of them are available “off the shelf”. If you want one, you will need to either print it yourself using a 3D printer, or use one of several 3D printing services to fabricate it for you.
 
+<a name="download"></a>
 ## Downloading The Stratux Software
 
 You can download the latest version of the Stratux software from here. The page lists multiple releases of the software, so you will want to find the latest stable release. Stable releases are tagged with a green flag that says “Latest Release”. 
-
 
 
 Do not download from any of the “Pre-Release” versions listed. These are still undergoing testing and may not be stable. (Or do - we always need beta testers.)
@@ -72,16 +76,19 @@ Once the file is downloaded, you will need to decompress it. THE UNCOMPRESSED IM
 
 After the decompression completes you should see a file with the same filename as the compressed copy you downloaded, but without the .zip extension at the end. This is the system image that you will load onto the SD card in the next step.
 
+<a name="loading"></a>
 ## Loading The MicroSD Card
 
 The MicroSD card is like a tiny hard drive that contains the operating system and the Stratux software. As you saw, the system image is 3.3 GB, so you will need a MicroSD card with at least that much space. (The card included with the Starter Kit is 8 GB - plenty of space for Stratux.)
 
 The next step is to copy the system image onto the MicroSD card. The process you use for this depends on what type of computer you use.
 
+<a name="loading-windows"></a>
 ### Loading The MicroSD Card From A Windows Computer
 
 [TODO - find Windows instructions]
 
+<a name="loading-mac"></a>
 ### Loading The MicroSD Card From A Mac
 
 There are several ways to load the SD card from a Mac. This tutorial uses the Terminal method because this doesn’t require any additional software. You can find information on other approaches here.
