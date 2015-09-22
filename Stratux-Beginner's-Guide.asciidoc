@@ -17,7 +17,7 @@ Stratux is a free software package that allows users to build an ADS-B weather a
 
 ### The Full Version
 
-Stratux is an open source project to create a low cost, portable, non-certified avionics system that provides single-band (UAT) or dual-band (UAT + 1090ES) ADS-B reception. It also includes optional support for WaaS GPS, and attitude (AHRS). Stratux converts the raw data from the ADS-B receiver(s), GPS and AHRS into industry standard GDL-90 messages and delivers the resulting data over wifi for display on mobile applications and experimental cockpit avionics. Stratux is based on the popular Raspberry Pi hardware platform, the Linux operating system, and a low-cost software defined radio (SDR) device.
+Stratux is an open source project to create a low cost, portable, non-certified avionics system that provides single-band (UAT) or dual-band (UAT + 1090ES) ADS-B reception. It also includes optional support for WaaS GPS, and an inertial platform attitude (AHRS). Stratux converts the raw data from the ADS-B receiver(s), GPS and AHRS into industry standard GDL-90 messages and delivers the resulting data over wifi for display on mobile applications and experimental cockpit avionics. As an example, a Stratux system will provide air traffic, weather (including graphic NexRad, Metars, TAFs and winds aloft), and airspace notices (TFRs and SUAs) just like the Apparel Stratus radio. Stratux is based on the popular Raspberry Pi hardware platform, the Linux operating system, and a low-cost software defined radio (SDR) device.
 
 <a name="skills"></a>
 ## Necessary Skills
@@ -29,9 +29,9 @@ If you're reasonably computer literate you should have no problem assembling a b
 
 The Stratux software supports several configurations. These include:
 
-**Single Band ADS-B** - Receives 978 MHz UAT broadcasts from ground-based towers and from aircraft equipped with UAT ADS-B transmitters. This version will give you weather, TFRs, and rebroadcast traffic if your airplane or another airplane in the area has ADS-B Out.
+**Single Band ADS-B** - Receives 978 MHz UAT broadcasts from ground-based towers and from aircraft equipped with UAT ADS-B transmitters. This version will give you weather, TFRs, and rebroadcast traffic if your airplane or another airplane in the area has ADS-B Out. At the moment, the ground based towers which rebroadcast aircraft traffic only do so to small regions or "hockey pucks" surrounding aircraft equipped with ADS-B out. By January 2016, the FAA will begin rebroadcasting all traffic targets including ground-based radar targets from UAT towers even when there are no ADS-B out equipped aircraft in the vicinity.  There are UAT towers all across the country (USA only) and coverage across CONUS is nearly complete.
 
-**Dual Band ADS-B** - Receives both 978 MHz UAT and 1090 ES broadcasts. 1090 ES will provide some additional traffic - mostly airliners with Mode ES transponders. Building a dual-band unit requires an extra radio tuner module that costs roughly $22.
+**Dual Band ADS-B** - Receives both 978 MHz UAT and 1090 ES broadcasts. 1090 ES will detect some additional traffic - mostly airliners with Mode ES transponders. Building a dual-band unit requires an extra radio tuner module that costs roughly $22.
 
 **Single or Dual Band ADS-B + GPS + AHRS** - Either the single or the dual version can be enhanced with a combination GPS and attitude sensor. GPS provides location, GPS altitude, ground speed, and ground track. The AHRS sensor provides pitch and roll information that can be used to drive an attitude display and barometric pressure readings that can be used for backup altitude. Building a GPS + AHRS system requires an additional component that costs $40 - $50.
 
@@ -55,7 +55,7 @@ The starter kit contains the Raspberry Pi computer, a USB Wifi adapter, a case, 
 
 The Stratux software expects the exact chipset found in the Edimax EW-7811Un. If you chose another Wifi adapter make sure that it uses the Realtek 8188CUS chipset. If you buy the Starter Kit, you don’t have to worry about this.
 
-The battery pack is required if you want the unit to be completely portable. If you will be powering your Stratux off of ship’s power using a 12v-to-USB (or 24v-to-USB) adapter, you can skip it. Be aware that Stratux draws a good bit of current, so be sure whatever battery pack and / or cigarette lighter adapter you pick can produce at least 2.1 amps.
+The battery pack is required if you want the unit to be completely portable. If you will be powering your Stratux off of ship’s power using a 12v-to-USB (or 24v-to-USB) adapter, you can skip it. Be aware that Stratux draws a good bit of current, so be sure whatever battery pack and / or cigarette lighter USB adapter you pick can provide at least 2.1 amps at 5 volts into a microUSB plug.
 
 ### Dual Band (UAT + 1090ES)
 
@@ -67,7 +67,7 @@ To connect both SDR tuners at the same time you will need USB extension cables a
 
 ### GPS and AHRS
 
-If you want your Stratux to provide GPS location and backup attitude data, you can add on a module that includes all of the necessary sensors in one package. The module is called the RY835AI and is made by a Taiwanese company called Ryax. At this time the only source for this module is on eBay. If that link is invalid, simply search eBay for “RY835AI”.
+If you want your Stratux to provide GPS location and backup attitude data, you can add on a module that includes all of the necessary sensors in one package. The module is called the RY835AI and is made by a Taiwanese company called Reyax (http://www.reyax.com/Module/GPS/RY835AI/RY835AI.pdf). At this time the only source for this module is on eBay. If that link is invalid, simply search eBay for “RY835AI”.
 
 As of this time, the module costs $40 plus $6 shipping from Taiwan. Shipping typically takes 10 - 14 days.
 
@@ -76,12 +76,12 @@ Be aware that connecting the RY835AI involves configuration using a Windows appl
 Note that you can add the GPS / AHRS module to either a single-band or dual-band Stratux system. Dual band is not a requirement for GPS / AHRS.
 Cases
 
-There are a number of custom enclosures (cases) for the Stratux system that make for a more compact installation. At this point none of them are available “off the shelf”. If you want one, you will need to either print it yourself using a 3D printer, or use one of several 3D printing services to fabricate it for you.
+There are a number of custom enclosures (cases) for the Stratux system that make for a more compact installation. At this point none of them are available “off the shelf”. If you want one, you will need to either print it yourself using a 3D printer, or use one of several 3D printing services to fabricate it for you. Other users have repurposed enclosures from old electronics.
 
 <a name="download"></a>
 ## Downloading The Stratux Software
 
-You can download the latest version of the Stratux software from here. The page lists multiple releases of the software, so you will want to find the latest stable release. Stable releases are tagged with a green flag that says “Latest Release”. 
+You can download the latest version of the Stratux software from here (GitHub). The page lists multiple releases of the software, so you will want to find the latest stable release. Stable releases are tagged with a green flag that says “Latest Release”. 
 
 
 Do not download from any of the “Pre-Release” versions listed. These are still undergoing testing and may not be stable. (Or do - we always need beta testers.)
@@ -102,7 +102,7 @@ The next step is to copy the system image onto the MicroSD card. The process you
 <a name="loading-windows"></a>
 ### Loading The MicroSD Card From A Windows Computer
 
-[TODO - find Windows instructions]
+Start Here: https://www.raspberrypi.org/documentation/installation/installing-images/windows.md
 
 <a name="loading-mac"></a>
 ### Loading The MicroSD Card From A Mac
@@ -199,6 +199,8 @@ You may need to enter your password again. After you’ve done this, you can pul
 ## Adding GPS and AHRS
 
 ## Options And Enhancements
+
+## Using Stratux
 
 Antennas
 
