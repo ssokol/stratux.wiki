@@ -2,8 +2,11 @@
 
 ## Table of Contents
 [Overview](#overview)
+
 [Necessary Skills](#skills)
+
 [Acquiring The Parts](#parts)
+
 <a name="overview"></a>
 ## Overview
 
