@@ -1,11 +1,9 @@
 # Stratux Zero-To-Functional Tutorial Outline
 
 ## Table of Contents
-[Overview](#overview)
-
-[Necessary Skills](#skills)
-
-[Acquiring The Parts](#parts)
+[Overview](#overview)<br />
+[Necessary Skills](#skills)<br />
+[Acquiring The Parts](#parts)<br />
 
 <a name="overview"></a>
 ## Overview
