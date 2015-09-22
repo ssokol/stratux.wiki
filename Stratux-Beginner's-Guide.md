@@ -1,5 +1,3 @@
-# Stratux Zero-To-Functional Tutorial Outline
-
 ## Table of Contents
 [Overview](#overview)<br />
 [Necessary Skills](#skills)<br />
