@@ -31,11 +31,11 @@ If you're reasonably computer literate you should have no problem assembling a b
 
 The Stratux software supports several configurations. These include:
 
-*Single Band ADS-B* - Receives 978 MHz UAT broadcasts from ground-based towers and from aircraft equipped with UAT ADS-B transmitters. This version will give you weather, TFRs, and rebroadcast traffic if your airplane or another airplane in the area has ADS-B Out.
+**Single Band ADS-B** - Receives 978 MHz UAT broadcasts from ground-based towers and from aircraft equipped with UAT ADS-B transmitters. This version will give you weather, TFRs, and rebroadcast traffic if your airplane or another airplane in the area has ADS-B Out.
 
-*Dual Band ADS-B* - Receives both 978 MHz UAT and 1090 ES broadcasts. 1090 ES will provide some additional traffic - mostly airliners with Mode ES transponders. Building a dual-band unit requires an extra radio tuner module that costs roughly $22.
+**Dual Band ADS-B** - Receives both 978 MHz UAT and 1090 ES broadcasts. 1090 ES will provide some additional traffic - mostly airliners with Mode ES transponders. Building a dual-band unit requires an extra radio tuner module that costs roughly $22.
 
-*Single or Dual Band ADS-B + GPS + AHRS* - Either the single or the dual version can be enhanced with a combination GPS and attitude sensor. GPS provides location, GPS altitude, ground speed, and ground track. The AHRS sensor provides pitch and roll information that can be used to drive an attitude display and barometric pressure readings that can be used for backup altitude. Building a GPS + AHRS system requires an additional component that costs $40 - $50.
+**Single or Dual Band ADS-B + GPS + AHRS** - Either the single or the dual version can be enhanced with a combination GPS and attitude sensor. GPS provides location, GPS altitude, ground speed, and ground track. The AHRS sensor provides pitch and roll information that can be used to drive an attitude display and barometric pressure readings that can be used for backup altitude. Building a GPS + AHRS system requires an additional component that costs $40 - $50.
 
 <a name="parts"></a>
 ## Acquiring The Parts
