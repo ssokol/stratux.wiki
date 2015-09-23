@@ -128,7 +128,7 @@ Make sure the new path works:
     pi@raspberrypi ~ $ go version
     go version go1.5.1 linux/arm
 
-Building the latest version:
+Building the latest version (Note: Makefiles may differ from release to release, and sometimes adjustments to the following are necessary to ensure all the needed packages are included in the build. More details after this code block):
 
     pi@raspberrypi ~ $ cd stratux/
     
@@ -152,3 +152,23 @@ Building the latest version:
     pi@raspberrypi ~/stratux $
 
 With a restart, the Stratux fired up with the latest build. Instructions for enabling logging are [here](https://www.reddit.com/r/stratux/comments/3kkvtr/how_to_build_v03b1_from_source/cuyhuia).
+
+## If "make" gives errors indicating missing packages
+Trying "make" above with v0.3b3 may result in a string of errors indicating missing packages. I was able to get around this by checking out a slightly older release, building it, then going back to the current release and building again.
+
+First:
+
+    pi@raspberrypi ~/stratux $ git checkout tags/v0.3b1
+    
+    pi@raspberrypi ~/stratux $ make
+
+After this build completes, continue with:
+
+    pi@raspberrypi ~/stratux $ git checkout master
+    
+    pi@raspberrypi ~/stratux $ make
+    
+Then finish the install with:
+
+    pi@raspberrypi ~/stratux $ sudo make install
+
