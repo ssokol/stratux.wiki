@@ -220,14 +220,23 @@ At this point we will assume you have the computer in the case that came with th
 <a name="testing"></a>
 ## Testing Stratux
 
+Place the system somewhere with a clear view of the sky and power up.  Have the antenna(s) aligned vertically. Start up on the Stratux will take about 15 seconds while the device sets up its local WiFi network and initializes its radio receiver(s). Stratux software default settings create a WiFi network named "Stratux" with a web page control panel at <http://192.168.10.1>. See the **Options & Enhancements** section to change these if desired. Using a web browser on another device, open that web page. If you see it, Stratux is running. If there is air traffic or a UAT tower nearby, the message counts in the left column will begin to count up. The CPU temperature should start off just above ambient and climb to quite warm, but should remain below 160F.
 
-## Adding GPS and AHRS
+Stratux keeps log files of what it is up to and what ADS-B messages it receives. These are mostly used to debugging, but are easily examined by browsing to <http://192.168.10.1/logs/>. There you will find several Stratux log files as well as a number of Raspberry Pi system logs.
 
-## Options And Enhancements
+if the Stratux web interface does not show up at 192.168.10.1, you can try opening a terminal session to that address to see if the Raspberry Pi is awake and healthy. To run a terminal session, you need a software on your mobile device or computer which handles "SSH" or secure shell sessions which is basically a remote login capability of Unix systems like the Raspberry Pi.  The default login and passwords for the Raspberry Pi are pi/raspberry.
 
 ## Using Stratux
 
-Antennas
+## Adding GPS and AHRS
+
+## Options And Enhancements#
+
+###Antennas
+
+###Changing the WiFi Network settings
+
+
 
 
 ## Glossary
