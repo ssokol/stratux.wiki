@@ -117,13 +117,11 @@ Cleaning up:
     
     pi@raspberrypi ~ $ rm go1.4.2.linux-arm~multiarch-armv7-1.tar.gz 
 
-Using nano to edit .profile, I added /home/pi/go to path with the line `export PATH=$PATH:$HOME/go:$HOME/go/bin` (Sorry I don't have a screenshot...)
+Using nano to edit .profile, I removed the line `export PATH=$PATH:/usr/local/go/bin` and added /home/pi/go to path with the line `export PATH=$PATH:$HOME/go:$HOME/go/bin` (Sorry I don't have a screenshot...)
 
     pi@raspberrypi ~ $ nano .profile  
     
-Make sure the new path works:
-
-    pi@raspberrypi ~ $ source .profile 
+Reboot (with `sudo shutdown -r 0`), log in again, and make sure the new path works:
     
     pi@raspberrypi ~ $ go version
     go version go1.5.1 linux/arm
