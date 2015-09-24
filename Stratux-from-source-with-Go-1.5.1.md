@@ -117,7 +117,7 @@ Cleaning up:
     
     pi@raspberrypi ~ $ rm go1.4.2.linux-arm~multiarch-armv7-1.tar.gz 
 
-Using nano to edit .profile, I removed the line `export PATH=$PATH:/usr/local/go/bin` and added /home/pi/go to path with the line `export PATH=$PATH:$HOME/go:$HOME/go/bin` and added /home/pi/stratux as GOPATH with the line `export GOPATH=/home/pi/stratux` (Sorry I don't have a screenshot...)
+Using nano to edit .profile, I removed the line `export PATH=$PATH:/usr/local/go/bin`, added /home/pi/go to path with the line `export PATH=$PATH:$HOME/go:$HOME/go/bin`, and added /home/pi/stratux as GOPATH with the line `export GOPATH=/home/pi/stratux` (Sorry I don't have a screenshot...)
 
     pi@raspberrypi ~ $ nano .profile  
     
