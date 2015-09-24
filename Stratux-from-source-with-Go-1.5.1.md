@@ -2,7 +2,7 @@
 This is a slight adaptation from Steven Sokol's [great wiki guidance](https://github.com/ssokol/stratux/wiki/Compiling-Stratux-on-the-Raspberry-Pi-2) combined with Dave Cheney's [instructions for installing Go 1.5 onto RPi2](http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi) - please read those pages first, as this page is just my experience getting the two to work together. The goal is to start with a Stratux image file on the RPi2 SD card and get the Github Stratux source onto the RPi2 with the latest version of the Go language, so we can play around with up-to-the-moment builds of Stratux.
 
 ## Starting configuration
-[Stratux image v0.3b2](https://github.com/cyoung/stratux/releases/tag/v0.3b2) installed on RPi2
+[Stratux image v0.3b3](https://github.com/cyoung/stratux/releases/tag/v0.3b3) installed on RPi2
 
 Ran `sudo apt-get update` and `sudo apt-get upgrade`
 
@@ -126,7 +126,7 @@ Reboot (with `sudo shutdown -r 0`), log in again, and make sure the new path wor
     pi@raspberrypi ~ $ go version
     go version go1.5.1 linux/arm
 
-Building the latest version (Note: Makefiles may differ from release to release, and sometimes adjustments to the following are necessary to ensure all the needed packages are included in the build. More details in the following section):
+Building the latest version (Note: Makefiles may differ from release to release, and sometimes adjustments to the following are necessary to ensure all the needed packages are included in the build.):
 
     pi@raspberrypi ~ $ cd stratux/
     
@@ -139,10 +139,46 @@ Building the latest version (Note: Makefiles may differ from release to release,
     pi@raspberrypi ~/stratux/dump978 $ cd ..
     
     pi@raspberrypi ~/stratux $ sudo cp -f libdump978.so /usr/lib/
+
+Stop the gen_gdl90 process again:
+
+    pi@raspberrypi ~ $ top
+
+    top - 17:21:19 up 9 min,  1 user,  load average: 2.57, 1.63, 0.82
+    Tasks:  89 total,   2 running,  87 sleeping,   0 stopped,   0 zombie
+    ...
     
+     PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND           
+    xxxx root      20   0  866m 7200 5604 S  86.8  0.8   1:55.07 gen_gdl90         
+    2704 pi        20   0  4684 2460 2116 R   0.7  0.3   0:00.12 top               
+    1566 root      20   0  1764 1236 1140 S   0.3  0.1   0:00.38 ifplugd           
+    ...     
+    
+    pi@raspberrypi ~ $ sudo kill xxxx
+
+Checkout version v0.3b1:
+
+    pi@raspberrypi ~ $ cd stratux
+    
+    pi@raspberrypi ~/stratux $ git checkout tags/v0.3b1
+    ...
+
+Build this older version (the makefile includes some packages we'll need):
+
     pi@raspberrypi ~/stratux $ make
-    GOOS=linux GOARCH=arm GOARM=7 go build main/gen_gdl90.go main/traffic.go main/ry835ai.go main/network.go main/managementinterface.go main/sdr.go
+    ...
+
+Switch to the branch with v0.3b3, and build here, too:
+
+    pi@raspberrypi ~/stratux $ git checkout tags/v0.3b3
+    Previous HEAD position was 7f3fc82... Remove rtl_sdr/dump978 commands for UAT gen_gdl90 startup.
+    HEAD is now at c3e6d41... Always use tag for version.
+
+    pi@raspberrypi ~/stratux $ make
+    GOOS=linux GOARCH=arm GOARM=7 go build -ldflags " -X main.stratuxVersion=`git describe --abbrev=0 --tags` -X main.stratuxBuild=`git log -n 1 --pretty=%H`" main/gen_gdl90.go main/traffic.go main/ry835ai.go main/network.go main/managementinterface.go main/sdr.go
     
+Install the file:
+
     pi@raspberrypi ~/stratux $ sudo make install
     cp -f gen_gdl90 /usr/bin/gen_gdl90
     chmod 755 /usr/bin/gen_gdl90
@@ -150,22 +186,3 @@ Building the latest version (Note: Makefiles may differ from release to release,
     pi@raspberrypi ~/stratux $
 
 With a restart, the Stratux fired up with the latest build. Instructions for enabling logging are [here](https://www.reddit.com/r/stratux/comments/3kkvtr/how_to_build_v03b1_from_source/cuyhuia).
-
-## If "make" gives errors indicating missing packages
-After building the dump978 library and copying the libdump978.so file into place, trying "make" as shown above with v0.3b3 may result in a string of errors indicating missing packages. I was able to get around this by checking out a slightly older release, building it, then going back to the current release and building again.
-
-For example, first:
-
-    pi@raspberrypi ~/stratux $ git checkout tags/v0.3b1
-    
-    pi@raspberrypi ~/stratux $ make
-
-After this build completes, continue with:
-
-    pi@raspberrypi ~/stratux $ git checkout master
-    
-    pi@raspberrypi ~/stratux $ make
-    
-Then finish the install with:
-
-    pi@raspberrypi ~/stratux $ sudo make install
