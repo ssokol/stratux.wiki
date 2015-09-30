@@ -1,6 +1,8 @@
 ## Overview
 This is a slight adaptation from Steven Sokol's [great wiki guidance](https://github.com/ssokol/stratux/wiki/Compiling-Stratux-on-the-Raspberry-Pi-2) combined with Dave Cheney's [instructions for installing Go 1.5 onto RPi2](http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi) - please read those pages first, as this page is just my experience getting the two to work together. The goal is to start with a Stratux image file on the RPi2 SD card and get the Github Stratux source onto the RPi2 with the latest version of the Go language, so we can play around with up-to-the-moment builds of Stratux.
 
+Note: This page was put together before v0.3b4 (comes with Go 1.5.1 installed) was available. Hopefully, this page can still serve an educational and documentary function.
+
 ## Starting configuration
 [Stratux image v0.3b3](https://github.com/cyoung/stratux/releases/tag/v0.3b3) installed on RPi2
 
