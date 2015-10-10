@@ -1,190 +1,59 @@
 ## Overview
 This is a slight adaptation from Steven Sokol's [great wiki guidance](https://github.com/ssokol/stratux/wiki/Compiling-Stratux-on-the-Raspberry-Pi-2) combined with Dave Cheney's [instructions for installing Go 1.5 onto RPi2](http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi) - please read those pages first, as this page is just my experience getting the two to work together. The goal is to start with a Stratux image file on the RPi2 SD card and get the Github Stratux source onto the RPi2 with the latest version of the Go language, so we can play around with up-to-the-moment builds of Stratux.
 
-Note: This page was put together before v0.3b4 (which comes with Go 1.5.1 installed) was available. Hopefully, this page can still serve an educational and documentary function.
+Note: The main differences from Steve Sokol's page are: 1) this installs Golang version 1.5.1 instead of version 1.4.2, and 2) Golang ends up being installed into the user's home directory instead of into /usr/local, and 3) I include instructions for installing a few of the currently require dependencies.
 
 ## Starting configuration
-[Stratux image v0.3b3](https://github.com/cyoung/stratux/releases/tag/v0.3b3) installed on RPi2
+[Stratux image v0.4r2](https://github.com/cyoung/stratux/releases/tag/v0.4r2) has been installed on RPi2
 
-Ran `sudo apt-get update` and `sudo apt-get upgrade`
+You're logged into the RPi2 via an ethernet cable from laptop
 
-Installed Golang 1.4.2 into /usr/local following Steven Sokal's instructions.
-
-Cloned Stratux to the RPi2 and installed Mercurial (covered in Steven's wiki)
-
-Logged into the RPi2 via an ethernet cable from laptop
+You've run `sudo apt-get update` and `sudo apt-get upgrade`
 
 ## Building Golang 1.5.1
 
-Verifying Golang 1.4.2 is active:
+Follow Dave Cheney's [instructions for installing Go 1.5 onto RPi2](http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi) with the following small modification: in Step 2, use: 
 
-    pi@raspberrypi ~ $ go version
-    go version go1.4.2 linux/arm
+`curl https://storage.googleapis.com/golang/go1.5.1.src.tar.gz | tar xz` 
 
-Make sure gen_gdl90 is inactive (I don't know if this is necessary):
+to install version 1.5.1 instead of 1.5.
 
-    pi@raspberrypi ~/stratux $ top
+In Step 4, feel free to use `env GO_TEST_TIMEOUT_SCALE=10 GOROOT_BOOTSTRAP=$HOME/go-linux-arm-bootstrap ./make.bash` as he suggests. `make.bash` doesn't run all the diagnostic tests that `all.bash` does, and finishes up sooner.
 
-    top - 17:21:19 up 9 min,  1 user,  load average: 2.57, 1.63, 0.82
-    Tasks:  89 total,   2 running,  87 sleeping,   0 stopped,   0 zombie
-    ...
-    
-     PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND           
-    2578 root      20   0  866m 7200 5604 S  86.8  0.8   1:55.07 gen_gdl90         
-    2704 pi        20   0  4684 2460 2116 R   0.7  0.3   0:00.12 top               
-    1566 root      20   0  1764 1236 1140 S   0.3  0.1   0:00.38 ifplugd           
-    ...     
-    
-    pi@raspberrypi ~/stratux $ sudo kill 2578
-    
-    pi@raspberrypi ~/stratux $ top
-    
-    top - 17:21:32 up 9 min,  1 user,  load average: 2.50, 1.64, 0.83
-    Tasks:  83 total,   1 running,  82 sleeping,   0 stopped,   0 zombie
-    ...
-    
-     PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND           
-    2709 pi        20   0  4680 2404 2080 R   6.1  0.3   0:00.03 top               
-    1 root      20   0  2156 1272 1168 S   0.0  0.1   0:00.79 init              
-    ...    
+So your RPI2 can find the Go language, you will add it to your path. In Steve's directions, he says to add `export PATH=$PATH:/usr/local/go/bin` to the bottom of your ~/.profile file. Since we've installed Go in a different spot, add this line to the bottom of your .profile file instead:
 
-Get the latest Golang source. (In Dave Cheney's post, the link is to Golang 1.5 - I loaded 1.5.1.) Note: the installation location Dave uses for 1.4.2 is different from what Steven uses, which is why I ended up modifying paths below.
+`export PATH=$PATH:$HOME/go/bin`
 
-    pi@raspberrypi ~/stratux $ cd $HOME
-    
-    pi@raspberrypi ~ $ curl https://storage.googleapis.com/golang/go1.5.1.src.tar.gz | tar xz
-      % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                     Dload  Upload   Total   Spent    Left  Speed
-    100 11.4M  100 11.4M    0     0   585k      0  0:00:20  0:00:20 --:--:-- 1921k
+Next, install Mercurial and clone Stratux as covered in [Steven's page](https://github.com/ssokol/stratux/wiki/Compiling-Stratux-on-the-Raspberry-Pi-2).
 
-Following Dave Cheney's suggestions for the build:
+In your home directory, add the line `export GOPATH=~/stratux` to the bottom of the file .bashrc and save that file. (GOPATH is where Golang looks for code to compile.) "Source" this file, too with `source ~/.bashrc`. This is an alternative way to set GOPATH from what you see in Steve's page.
 
-    pi@raspberrypi ~ $ ulimit -s
-    8192
-    
-    pi@raspberrypi ~ $ ulimit -s 1024
-    
-    pi@raspberrypi ~ $ ulimit -s
-    1024
+Install some other dependencies:
 
-Building Go 1.5.1, bootstrapping with Go 1.4.2. This is where the Bootstrap path differs from Dave's instructions:
+    sudo apt-get install -y bzr
+    cd ~/stratux
+    go get github.com/BurntSushi/xgbutil github.com/codegangsta/cli 
+    go get github.com/llgcode/ps golang.org/x/text 
+    go get golang.org/x/crypto/ssh/terminal github.com/boombuler/barcode
+    mkdir -p $GOPATH/src/code.google.com/p
+    cd $GOPATH/src/code.google.com/p
+    hg clone https://code.google.com/p/freetype-go
 
-    pi@raspberrypi ~ $ cd $HOME/go/src
-    
-    pi@raspberrypi ~/go/src $ env GO_TEST_TIMEOUT_SCALE=10 GOROOT_BOOTSTRAP=/usr/local/go ./make.bash
-    ##### Building Go bootstrap tool.
-    cmd/dist
-    
-    ##### Building Go toolchain using /usr/local/go.
-    ...
-    
-    ##### Building go_bootstrap for host, linux/arm.
-    ...
-    
-    ##### Building packages and commands for linux/arm.
-    ...
-    
-    
-    ---
-    Installed Go for linux/arm in /home/pi/go
-    Installed commands in /home/pi/go/bin
+Try building stratux:
 
-The old version is still what the RPi2 is looking for...
+    cd ~/stratux`
+    make
 
-    pi@raspberrypi ~/go/src $ go version
-    go version go1.4.2 linux/arm
+Install it:
 
-    pi@raspberrypi ~/go/src $ cd ..
-    pi@raspberrypi ~/go $ ls
-    api      CONTRIBUTING.md  favicon.ico  misc     README.md   test
-    AUTHORS  CONTRIBUTORS     lib          PATENTS  robots.txt  VERSION
-    bin      doc              LICENSE      pkg      src
-    
-    pi@raspberrypi ~/go $ cd bin
-    
-    pi@raspberrypi ~/go/bin $ ls
-    go  gofmt
+    sudo make install
 
-But the new one is there:
+To remove the Golang bootstrap code which you won't need anymore, you can:
 
-    pi@raspberrypi ~/go/bin $ ./go version
-    go version go1.5.1 linux/arm
+`rm -r $HOME/go-linux-arm-bootstrap`
 
-Cleaning up:
+To start up Stratux, you can reboot with `sudo shutdown -r 0` or start up a screen with:
 
-    pi@raspberrypi ~/go/bin $ cd ~
-    
-    pi@raspberrypi ~ $ ls
-    go  go1.4.2.linux-arm~multiarch-armv7-1.tar.gz  stratux
-    
-    pi@raspberrypi ~ $ rm go1.4.2.linux-arm~multiarch-armv7-1.tar.gz 
+    sudo screen /usr/bin/start_uat
 
-Using nano to edit .profile, I removed the line `export PATH=$PATH:/usr/local/go/bin`, added /home/pi/go to path with the line `export PATH=$PATH:$HOME/go:$HOME/go/bin`, and added /home/pi/stratux as GOPATH with the line `export GOPATH=/home/pi/stratux` (Sorry I don't have a screenshot...)
-
-    pi@raspberrypi ~ $ nano .profile  
-    
-Reboot (with `sudo shutdown -r 0`), log in again, and make sure the new path works:
-    
-    pi@raspberrypi ~ $ go version
-    go version go1.5.1 linux/arm
-
-Building the latest version (Note: Makefiles may differ from release to release, and sometimes adjustments to the following are necessary to ensure all the needed packages are included in the build.):
-
-    pi@raspberrypi ~ $ cd stratux/
-    
-    pi@raspberrypi ~/stratux $ cd dump978
-    
-    pi@raspberrypi ~/stratux/dump978 $ make lib
-    gcc -c -O2 -g -Wall -Werror -Ifec -fpic -DBUILD_LIB=1 dump978.c fec.c fec/decode_rs_char.c fec/init_rs_char.c
-    gcc -shared -lm -o ../libdump978.so dump978.o fec.o decode_rs_char.o init_rs_char.o 
-    
-    pi@raspberrypi ~/stratux/dump978 $ cd ..
-    
-    pi@raspberrypi ~/stratux $ sudo cp -f libdump978.so /usr/lib/
-
-Stop the gen_gdl90 process again:
-
-    pi@raspberrypi ~ $ top
-
-    top - 17:21:19 up 9 min,  1 user,  load average: 2.57, 1.63, 0.82
-    Tasks:  89 total,   2 running,  87 sleeping,   0 stopped,   0 zombie
-    ...
-    
-     PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND           
-    xxxx root      20   0  866m 7200 5604 S  86.8  0.8   1:55.07 gen_gdl90         
-    2704 pi        20   0  4684 2460 2116 R   0.7  0.3   0:00.12 top               
-    1566 root      20   0  1764 1236 1140 S   0.3  0.1   0:00.38 ifplugd           
-    ...     
-    
-    pi@raspberrypi ~ $ sudo kill xxxx
-
-Checkout version v0.3b1:
-
-    pi@raspberrypi ~ $ cd stratux
-    
-    pi@raspberrypi ~/stratux $ git checkout tags/v0.3b1
-    ...
-
-Build this older version (the makefile includes some packages we'll need):
-
-    pi@raspberrypi ~/stratux $ make
-    ...
-
-Switch to the branch with v0.3b3, and build here, too:
-
-    pi@raspberrypi ~/stratux $ git checkout tags/v0.3b3
-    Previous HEAD position was 7f3fc82... Remove rtl_sdr/dump978 commands for UAT gen_gdl90 startup.
-    HEAD is now at c3e6d41... Always use tag for version.
-
-    pi@raspberrypi ~/stratux $ make
-    GOOS=linux GOARCH=arm GOARM=7 go build -ldflags " -X main.stratuxVersion=`git describe --abbrev=0 --tags` -X main.stratuxBuild=`git log -n 1 --pretty=%H`" main/gen_gdl90.go main/traffic.go main/ry835ai.go main/network.go main/managementinterface.go main/sdr.go
-    
-Install the file:
-
-    pi@raspberrypi ~/stratux $ sudo make install
-    cp -f gen_gdl90 /usr/bin/gen_gdl90
-    chmod 755 /usr/bin/gen_gdl90
-    
-    pi@raspberrypi ~/stratux $
-
-With a restart, the Stratux fired up with the latest build. Instructions for enabling logging are [here](https://www.reddit.com/r/stratux/comments/3kkvtr/how_to_build_v03b1_from_source/cuyhuia).
+Ctrl-a followed by `d` will exit the screen while keeping Stratux running.
